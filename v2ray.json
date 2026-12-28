@@ -1,0 +1,344 @@
+{
+  "manualbug": {
+    "title": "MANUAL_BUG",
+    "value": "",
+    "wildcard": false,
+    "sni": false
+  },
+  "xlcloudfront": {
+    "title": "XL OPOK CLOUDFRONT",
+    "value": "13.249.231.85",
+    "wildcard": false,
+    "sni": false
+  },
+  "ilpedwc": {
+    "title": "ILPED WC API",
+    "value": " api.quipper.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "ilped": {
+    "title": "ILPED",
+    "value": "104.18.8.196",
+    "wildcard": false,
+    "sni": false
+  },
+  "ilpedv1": {
+    "title": "ILPED NEW",
+    "value": "ads.ruangguru.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "ilpedcloudfront": {
+    "title": "ILPED SUMATRA",
+    "value": "wpassets.kuncie.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "ig": {
+    "title": "XL AXIS IG JS",
+    "value": "graph.instagram.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "fbjs": {
+    "title": "XL AXIS FB JS",
+    "value": "graph.facebook.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "fbnjs": {
+    "title": "XL AXIS FB NJS",
+    "value": "investor.fb.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "vidio": {
+    "title": "XL VIDIO PORT 443",
+    "value": "quiz.vidio.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "xleducloudfront": {
+    "title": "XL EDU CLOUDFRONT",
+    "value": "www.zenius.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "edu": {
+    "title": "XL EDU NJS",
+    "value": "104.17.3.81",
+    "wildcard": false,
+    "sni": false
+  },
+  "gamemax": {
+    "title": "TSEL GAMEMAX",
+    "value": "ir.huya.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "game": {
+    "title": "XL GAME OPOK",
+    "value": "poe.garena.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "tiktok": {
+    "title": "XL TIKTOK WC",
+    "value": "api24-normal.tiktokv.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "tiktokv1": {
+    "title": "TELKOMSEL TIKTOK JS",
+    "value": "api24-normal.tiktokv.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "sfchat": {
+    "title": "XL AXIS WA SFCHAT",
+    "value": "chat.whatsapp.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "prio": {
+    "title": "OPOK XL PRIORITAS 1 GB WC",
+    "value": "ava.game.naver.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "xliflixcloudfront": {
+    "title": "XL IFLIX CLOUDFRONT",
+    "value": "www.iflix.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "iflix": {
+    "title": "XL IFLIX",
+    "value": "www.iflix.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "wajs": {
+    "title": "XL AXIS WA JABAR",
+    "value": "listen.noice.id",
+    "wildcard": false,
+    "sni": true
+  },
+  "waks": {
+    "title": "XL AXIS WA SUMATRA",
+    "value": "listen.noice.id",
+    "wildcard": true,
+    "sni": false
+  },
+  "wajsv1": {
+    "title": "XL AXIS WA JABAR V1",
+    "value": "media.fcgk35-1.fna.whatsapp.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "wanjs": {
+    "title": "XL AXIS WA NJS",
+    "value": "104.18.1.196",
+    "wildcard": false,
+    "sni": false
+  },
+  "appfun": {
+    "title": "ISAT FUN [NETFLIX] WC",
+    "value": "cache.netflix.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "musik": {
+    "title": "AXIS MUSIK [SPOTIFY] WC",
+    "value": "investors.spotify.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "spotify": {
+    "title": "AXIS MUSIK [SPOTIFY]",
+    "value": "community.spotify.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "zoom": {
+    "title": "XL CONFRECE WC",
+    "value": "support.zoom.us",
+    "wildcard": true,
+    "sni": false
+  },
+  "flexy": {
+    "title": "CONFRECE ZOOM WS XL / HALO FLEXY",
+    "value": "support.zoom.us",
+    "wildcard": false,
+    "sni": true
+  },
+  "isatedu": {
+    "title": "ISAT EDU 12GB",
+    "value": "privacy.teams.live.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "tselilpedjabarjatim": {
+    "title": "TSEL ILPED JABAR JATIM",
+    "value": "api.quipper.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "xlifix": {
+    "title": "XL IFIX",
+    "value": "live.iflix.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "xlconfrence": {
+    "title": "XL CONFRENCE",
+    "value": "support.zoom.us",
+    "wildcard": true,
+    "sni": false
+  },
+  "xleduv1": {
+    "title": "XL EDU v1",
+    "value": "elearning.uty.ac.id",
+    "wildcard": true,
+    "sni": false
+  },
+  "xleduv2": {
+    "title": "XL EDU v2",
+    "value": "support.udemy.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "isatedujatim": {
+    "title": "ISAT EDU JATIM",
+    "value": "support.zoom.us",
+    "wildcard": false,
+    "sni": true
+  },
+  "xledujateng": {
+    "title": "XL EDU JATENG",
+    "value": "104.17.3.81",
+    "wildcard": false,
+    "sni": false
+  },
+  "axiswav1": {
+    "title": "AXIS WA v1",
+    "value": "ssl-listen.noice.id",
+    "wildcard": false,
+    "sni": true
+  },
+  "axiswav2": {
+    "title": "AXIS WA v2",
+    "value": "media.fcgk35-1.fna.whatsapp.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "xlaxismusik": {
+    "title": "XL AXIS MUSIK",
+    "value": "investors.spotify.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "xlaxistiktok": {
+    "title": "XL AXIS TIKTOK",
+    "value": "api24-normal-alisg.tiktokv.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "xlaxisspotify": {
+    "title": "XL AXIS SPOTIFY",
+    "value": "investors.spotify.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "tselilpedjateng": {
+    "title": "TSEL ILPED JATENG",
+    "value": "classroom.google.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "tselhaloflexy": {
+    "title": "TSEL HALO FLEXY",
+    "value": "support.zoom.us",
+    "wildcard": true,
+    "sni": false
+  },
+  "axissushiroll": {
+    "title": "AXIS SUSHIROLL",
+    "value": "www.sushiroll.co.id",
+    "wildcard": false,
+    "sni": false
+  },
+  "xlbizbugava": {
+    "title": "XL BIZ & BUG AVA",
+    "value": "ava.game.naver.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "tselilpedcf": {
+    "title": "TSEL ILPED CF",
+    "value": "wpassets.kuncie.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "xliflixcf": {
+    "title": "XL IFLIX CF",
+    "value": "www.iflix.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "tselopok": {
+    "title": "TSEL OPOK",
+    "value": "tdwcontent.telkomsel.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "xlaxisig": {
+    "title": "XL AXIS IG",
+    "value": "static.cdninstagram.com",
+    "wildcard": false,
+    "sni": true
+  },
+  "xlaxiseducf": {
+    "title": "XL AXIS EDU CF",
+    "value": "www.zenius.net",
+    "wildcard": false,
+    "sni": false
+  },
+  "xlopok": {
+    "title": "XL OPOK",
+    "value": "ciam-rajaampat.xl.co.id",
+    "wildcard": false,
+    "sni": false
+  },
+  "tselopokcf": {
+    "title": "TSEL OPOK CF",
+    "value": "tdwcontent.telkomsel.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "axisgame": {
+    "title": "AXIS GAME",
+    "value": "poe.garena.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "xledusumatralampung": {
+    "title": "XL EDU SUMATRA & LAMPUNG",
+    "value": "roboguru.ruangguru.com",
+    "wildcard": false,
+    "sni": false
+  },
+  "xledutasikbanten": {
+    "title": "XL EDU Tasik & Banten",
+    "value": "edu.ruangguru.com",
+    "wildcard": true,
+    "sni": false
+  },
+  "xlbizlinenew": {
+    "title": "XL BIZ & LINE NEW",
+    "value": "collection.linefriends.com",
+    "wildcard": true,
+    "sni": false
+  }
+}

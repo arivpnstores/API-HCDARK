@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-11-29",
+  "dns_presets": {
+    "slowdns": "112.215.198.248",
+    "slowdns1": "1.1.1.1",
+    "slowdns2": "8.8.8.8",
+    "slowdns3": "112.215.203.246",
+    "slowdns4": "[host]",
+    "slowdns5": "auto://",
+    "slowdns6": "2400:9800:2:2::245"
+  }
+}

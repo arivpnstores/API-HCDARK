@@ -1,0 +1,310 @@
+{
+    "slowdns": {
+    "title": "XL OPOK UNLI",
+    "payload": "",
+    "proxy": "",
+    "sni": "",
+    "enhanced": ""
+  },
+  "xledujbr": {
+    "title": "XL EDU JABAR",
+    "payload": "GET / HTTP/1.1[crlf]Host: edu.ruangguru.com[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf][split]HTTP/ 69[crlf][crlf]",
+    "proxy": "career.ruangguru.com:80",
+    "sni": "",
+    "enhanced": ""
+  },
+  "byuopok": {
+    "title": "BYU OPOK",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "104.18.17.214:443",
+    "sni": "[host]",
+    "enhanced": ""
+  },
+  "axisopok": {
+    "title": "AXIS OPOK 100 MB",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "app.gopay.co.id:443",
+    "sni": "[host]",
+    "enhanced": ""
+  },
+  "triopok": {
+    "title": "THREE OPOK",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "104.21.22.52:80",
+    "sni": "",
+    "enhanced": ""
+  },
+    "tselopok": {
+    "title": "TSEL OPOK",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: my.telkomsel.com[crlf][crlf]GET-RAY / HTTP/1.1[crlf]Host: [host][crlf]Service: SSH[crlf]ModeX: Bypass[crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "104.18.17.214:443",
+    "sni": "[Host]",
+    "enhanced": ""
+  },
+    "sfopok": {
+    "title": "SMARTFREN OPOK",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: embed.tawk.to[crlf][crlf]CF-RAY / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: Websocket[crlf]Connection: Keep-Alive[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "media.ovo.id:443",
+    "sni": "[host]",
+    "enhanced": ""
+  },
+  "sushi": {
+    "title": "AXIS SUSHIROLL",
+    "payload": "GET / HTTP/1.1[crlf]Host: www.sushiroll.co.id[crlf]Connection: Keep-Alive[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "www.sushiroll.co.id:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "genflix": {
+    "title": "AXIS XL GENFLIX",
+    "payload": "GET / HTTP/1.1[crlf]Host: genflix.co.id[crlf]Connection: Keep-Alive[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "link.genflix.co.id:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "komik": {
+    "title": "AXIS KOMIK",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Keep-Alive[crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "go2.webtoons.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },  
+    "ilped": {
+    "title": "TSEL ILPED",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "api.quipper.com:443",
+    "sni": "[host]",
+    "enhanced": ""
+  },
+    "ilpedv1": {
+    "title": "TSEL ILPED NEW",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "ads.ruangguru.com:80",
+    "sni": "",
+    "enhanced": ""
+  },
+    "ilpedv2": {
+    "title": "TSEL ILPED PH",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "ph.quipper.com:443",
+    "sni": "[host]",
+    "enhanced": ""
+  },
+  "gamemax": {
+    "title": "TSEL GAMEMAX",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "ir.huya.com:443",
+    "sni": "[host]",
+    "enhanced": ""
+  },
+  "tiktok": {
+    "title": "XL TIKTOK",
+    "payload": "GET / HTTP/1.1[crlf]Host: api24-normal.tiktokv.com[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: Websocket[crlf][crlf]",
+    "proxy": "api24-normal.tiktokv.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+  "tiktokv1": {
+    "title": "TSEL BYU TIKTOK",
+    "payload": "",
+    "proxy": "",
+    "sni": "api24-normal.tiktokv.com",
+    "enhanced": ""
+  },
+    "tseltiktok": {
+    "title": "SF TSEL TIKTOK SSL",
+    "payload": "",
+    "proxy": "",
+    "sni": "www.tiktok.com",
+    "enhanced": ""
+  },
+  "xlprio": {
+    "title": "XL OPOK PRIO",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: ava.game.naver.com[crlf]Connection: Keep-Alive[crlf][crlf]GET-RAY / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "ava.game.naver.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+  "musik": {
+    "title": "XL AXIS MUSIK SPOTIFY",
+    "payload": "GET / HTTP/1.1[crlf]Host: investors.spotify.com.[host][crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "investors.spotify.com:443",
+    "sni": "investors.spotify.com.[host]",
+    "enhanced": ""
+  },
+    "spotify": {
+    "title": "XL AXIS SPOTIFY V1",
+    "payload": "PATCH /ssh-ws HTTP/1.1[crlf]Host: [host][crlf]Host: community.spotify.com[crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "community.spotify.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "sfchat": {
+    "title": "SMARTFREN CHAT NONSTOP",
+    "payload": "",
+    "proxy": "",
+    "sni": "chat.whatsapp.com",
+    "enhanced": ""
+  },
+    "WA KS": {
+    "title": "XL AXIS WA SUMATRA",
+    "payload": "GET / HTTP/1.1[crlf]Host: listen.noice.id:80[crlf]Connection: Keep-Alive[crlf]User-Agent: [ua][crlf][crlf]BMOVE / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "listen.noice.id:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "wajbr": {
+    "title": "XL AXIS WA JABAR",
+    "payload": "",
+    "proxy": "",
+    "sni": "listen.noice.id",
+    "enhanced": ""
+  },
+    "wajbr2": {
+    "title": "XL AXIS WA JABAR V1",
+    "payload": "",
+    "proxy": "",
+    "sni": "media.fcgk35-1.fna.whatsapp.com",
+    "enhanced": ""
+  },
+  "wanjbr": {
+    "title": "XL AXIS WA NON JABAR SUMATRA",
+    "payload": "PATCH /ssh-ws HTTP/1.1[crlf]Host: [host][crlf]Host: listen.noice.id[crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "104.18.1.196:80",
+    "sni": "",
+    "enhanced": ""
+  },
+  "iflix": {
+    "title": "XL IFLIX",
+    "payload": "",
+    "proxy": "",
+    "sni": "www.iflix.com",
+    "enhanced": ""
+  },
+    "iflixcf": {
+    "title": "XL IFLIX NJS",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "www.iflix.com:80",
+    "sni": "",
+    "enhanced": ""
+  },
+    "game": {
+    "title": "XL AXIS GAME",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "poe.garena.com:80",
+    "sni": "",
+    "enhanced": ""
+  },
+  "grab": {
+    "title": "XL AXIS GRAB",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "grabacademyportal.grab.com:80",
+    "sni": "",
+    "enhanced": ""
+  },
+    "edujbr": {
+    "title": "XL AXIS EDUKASI JABAR SUMATRA",
+    "payload": "HEAD / HTTP/1.1[crlf]Host: edu.ruangguru.com:80[crlf]Connection: Keep-Alive[crlf]User-Agent: [ua][crlf][crlf]BMOVE / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "edujs.nevpn.my.id:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "eduv1": {
+    "title": "XL AXIS EDUKASI JABAR V1",
+    "payload": "GET / HTTP/1.1[lf]Host: audisi.ruangguru.com[lf]Connection: Upgrade[lf][lf]PATCH / HTTP/1.1[crlf]Host: [host][lf]Upgrade:websocket[crlf][crlf]",
+    "proxy": "audisi.ruangguru.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "eduv2": {
+    "title": "XL AXIS EDUKASI JABAR V2",
+    "payload": "GET / HTTP/1.1[crlf]Host: trxpackages.api.axis.co.id.[host][crlf]Connection: Upgrade[crlf]Upgrade:websocket[crlf][crlf]",
+    "proxy": "trxpackages.api.axis.co.id",
+    "sni": "trxpackages.api.axis.co.id.[host]",
+    "enhanced": ""
+  },
+    "edu njs": {
+    "title": "XL AXIS EDUKASI NJS",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade:websocket[crlf][crlf]",
+    "proxy": "edunjs.nevpn.my.id:80",
+    "sni": "",
+    "enhanced": ""
+  },
+  "connjbr": {
+    "title": "XL AXIS CONFRECE NON JABAR SUMATRA",
+    "payload": "PATCH /ssh-ws HTTP/1.1[crlf]Host: [host][crlf]Host: partner.zoom.us[crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "aigateway.corp.zoom.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+  "conjbr": {
+    "title": "XL AXIS CONFRECE JABAR SUMATRA",
+    "payload": "GET / HTTP/1.1[crlf]Host: support.zoom.us.[host][crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]",
+    "proxy": "support.zoom.us:443",
+    "sni": "support.zoom.us.[host]",
+    "enhanced": ""
+  },
+    "isatedu30": {
+    "title": "ISAT EDU 12 GB",
+    "payload": "",
+    "proxy": "",
+    "sni": "privacy.teams.live.com",
+    "enhanced": ""
+  },
+  "fb": {
+    "title": "XL AXIS FB SOSMED",
+    "payload": "GET / HTTP/1.1[crlf]Host: investor.fb.com[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf][crlf]BMOVE / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "investor.fb.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "con": {
+    "title": "CONFRECE",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: aigateway.corp.zoom.com[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]]",
+    "proxy": "aigateway.corp.zoom.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+  "appfun": {
+    "title": "ISAT APPFUNS",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: creativeservices.netflix.com[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]]",
+    "proxy": "creativeservices.netflix.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "chatplay": {
+    "title": "XL CHAT PLAY",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: partner.catchplay.com[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: Websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "partner.catchplay.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "vidio": {
+    "title": "XL AXIS VIDIO",
+    "payload": "GET / HTTP/1.1[crlf]Host: quiz.int.vidio.com[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: Websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "quiz.int.vidio.com:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "vision": {
+    "title": "XL VISION",
+    "payload": "GET /cdn-cgi/trace HTTP/1.1[crlf]Host: cbn-cdn-flr.visionplus.id[crlf][crlf]PATCH / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: Websocket[crlf]Connection: Upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf]",
+    "proxy": "cbn-cdn-flr.visionplus.id:80",
+    "sni": "",
+    "enhanced": "true"
+  },
+    "ig": {
+    "title": "XL AXIS IG",
+    "payload": "",
+    "proxy": "",
+    "sni": "graph.instagram.com",
+    "enhanced": ""
+  },
+    "fbjbr": {
+    "title": "XL AXIS FB JS",
+    "payload": "",
+    "proxy": "",
+    "sni": "graph.facebook.com",
+    "enhanced": ""
+  }
+}
