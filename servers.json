@@ -1,0 +1,97 @@
+[
+  {
+    "domain": "sgvip.rajaserver2.web.id",
+    "ns": "ns-sgvip.rajaserver2.web.id",
+    "pubkey": "1e8f08a13d711f067a5f3ade947b1cafbfcfe939b1da1fe50be1274795a75d2e"
+  },
+  {
+    "domain": "idbiznetvip.rajaserver.web.id",
+    "ns": "ns-idbiznetvip.rajaserver.web.id",
+    "pubkey": "a832ff66042c0cf8a5087a09b9edb4b0bc0b651b96b9666261e64c4ae2701b06"
+  },
+  {
+    "domain": "idbiznetvip2.rajaserver.web.id",
+    "ns": "ns-idbiznetvip2.rajaserver.web.id",
+    "pubkey": "fdf62dab658cbd3bbe995dd2abff92a115dbd1feaf47e1aede21c12135ba4676"
+  },
+  {
+    "domain": "idbiznetvip3.rajaserver.web.id",
+    "ns": "ns-idbiznetvip3.rajaserver.web.id",
+    "pubkey": "463f8c5e43a0d214429f1931b6cd9dcd99cba905026e930c82cb69a8dddfb40b"
+  },
+  {
+    "domain": "idbiznetvip4.rajaserver.web.id",
+    "ns": "ns-idbiznetvip4.rajaserver.web.id",
+    "pubkey": "365da51804fccbf985f2831a49a6594032589a743d8dfbc2712e829b7811d869"
+  },
+  {
+    "domain": "idbiznetvip5.rajaserver.web.id",
+    "ns": "ns-idbiznetvip5.rajaserver.web.id",
+    "pubkey": "a744799b3aabfa3488dc3d2296800b6eadd8b3e53e8c271652d35133b3a26461"
+  },
+  {
+    "domain": "idbiznetvip6.rajaserver.web.id",
+    "ns": "ns-idbiznetvip6.rajaserver.web.id",
+    "pubkey": "a744799b3aabfa3488dc3d2296800b6eadd8b3e53e8c271652d35133b3a26461"
+  },
+  {
+    "domain": "idbiznetvip7.rajaserver.web.id",
+    "ns": "ns-idbiznetvip7.rajaserver.web.id",
+    "pubkey": "d8bc47bbc2f9dc2c7fd72030848ec992b66b92999f46e251da10269947301761"
+  },
+  {
+    "domain": "idbiznetvip8.rajaserver.web.id",
+    "ns": "ns-idbiznetvip8.rajaserver.web.id",
+    "pubkey": "c2a004e8ce8782ff213228f482eff799f28dbf36b64213e41b776c6b073cbf7d"
+  },
+  {
+    "domain": "idbiznetvip9.rajaserver2.web.id",
+    "ns": "ns-idbiznetvip9.rajaserver2.web.id",
+    "pubkey": "4bd6a7e135152901e762d30e297f307c45adb12c41447b7454d40907c21f8003"
+  },
+  {
+    "domain": "idvip.rajaserver2.web.id",
+    "ns": "ns-idvip.rajaserver2.web.id",
+    "pubkey": "1fc0abd97dc7bc08bbd9df4b63696a1fde7023e659f29d506916d8b30a227346"
+  },
+  {
+    "domain": "idvip2.rajaserver2.web.id",
+    "ns": "ns-idvip2.rajaserver2.web.id",
+    "pubkey": "9b90a9f52c6031f3099c03c0b5d5181b0bea08380fdfc9a585940728bdf43d2e"
+  },
+  {
+    "domain": "idvip3.rajaserver2.web.id",
+    "ns": "nshc-idvip3.rajaserver2.web.id",
+    "pubkey": "5b028733b84b693ed6e536b111538472a3cb03758a14a5cfbc39325d9a290946"
+  },
+  {
+    "domain": "idvip4.rajaserver2.web.id",
+    "ns": "ns-idvip4.rajaserver2.web.id",
+    "pubkey": "53c9230f62e5fd22a9ffb546abcf720463a5aa778cac5b063cd3532688d0547c"
+  },
+  {
+    "domain": "idvip5.rajaserver2.web.id",
+    "ns": "ns-idvip5.rajaserver2.web.id",
+    "pubkey": "326e5a902fdb16bf4117e4962b886f46361b5041d678bcde44c3e95345f43174"
+  },
+  {
+    "domain": "vip.rajaserver2.web.id",
+    "ns": "nshc-vip.rajaserver2.web.id",
+    "pubkey": "2976299c7d6caa3ab179b034e372c7f7387217669e4295638c55212b06c9eb3a"
+  },
+  {
+    "domain": "vip2.rajaserver2.web.id",
+    "ns": "dns-sd.vip2.rajaserver2.web.id",
+    "pubkey": "098c07ee9f2fbb45ca9dacfd230aec1f46c12336720d421686af7f2237f1225c"
+  },
+  {
+    "domain": "idvip6.rajaserver2.web.id",
+    "ns": "ns-idvip6.rajaserver2.web.id",
+    "pubkey": "2393990c6c75a8f71b96ad70ae13ab40062d4d56894f1829cb085255d155103e"
+  },
+  {
+    "domain": "backup.rajaserver.net",
+    "ns": "nshc-backup.rajaserver.net",
+    "pubkey": "0c912eb0088cc58014b4e528bfdd21a6e1ef56ca05140ae750261d8a260c7255"
+  }
+]
