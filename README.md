@@ -210,17 +210,57 @@ vless://...
 trojan://...
 ```
 
-## 3.4 Generate Dark dari URI
+## 3.4 Generate VMess ke HC
 
-```json
-{
-  "uri": "vless://UUID@server.com:443?type=ws&path=%2F#Trial",
-  "mode": "dark",
-  "filename": "trial-vless.dark"
-}
+Gunakan URI VMess lengkap dalam format:
+
+```text
+vmess://BASE64_CONFIG
 ```
 
-## 3.5 Custom Payload, Proxy, dan SNI
+Contoh cURL:
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "vmess://eyJhZGQiOiJzZy5leGFtcGxlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IlVVSUQtQUNDT1VOVCIsImFpZCI6IjAiLCJuZXQiOiJ3cyIsInBhdGgiOiIvIiwidGxzIjoidGxzIiwicHMiOiJ0cmlhbCJ9",
+    "mode": "hc",
+    "filename": "trial-vmess.hc"
+  }'
+```
+
+## 3.5 Generate VMess ke Dark
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "vmess://eyJhZGQiOiJzZy5leGFtcGxlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IlVVSUQtQUNDT1VOVCIsImFpZCI6IjAiLCJuZXQiOiJ3cyIsInBhdGgiOiIvIiwidGxzIjoidGxzIiwicHMiOiJ0cmlhbCJ9",
+    "mode": "dark",
+    "filename": "trial-vmess.dark"
+  }'
+```
+
+## 3.6 Generate Dark dari URI VLESS
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "vless://UUID@server.com:443?type=ws&path=%2F#Trial",
+    "mode": "dark",
+    "filename": "trial-vless.dark"
+  }'
+```
+
+## 3.7 Custom Payload, Proxy, dan SNI
 
 ```bash
 curl -i -X POST \
