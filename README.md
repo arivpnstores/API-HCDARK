@@ -2,32 +2,6 @@
 
 Dokumentasi endpoint HC/Dark yang disediakan oleh BotMultiSell.
 
-## Arsitektur
-
-```text
-Client publik -> BotMultiSell :4345 -> Bot HC internal :9889
-```
-
-Client tidak perlu mengakses port `9889` secara langsung.
-
-## Konfigurasi
-
-### BotMultiSell `.env`
-
-```env
-API_PORT=4345
-HC_API_URL=http://127.0.0.1:9889
-```
-
-### Bot HC `.env`
-
-```env
-API_PORT=9889
-PUBLIC_BASE_URL=http://127.0.0.1:9889
-```
-
-API key cukup dikirim oleh client ke endpoint BotMultiSell. BotMultiSell yang memvalidasi API key tersebut melalui sistem reseller, lalu meneruskan request ke Bot HC melalui jaringan internal.
-
 ## Authentication
 
 Semua endpoint selain health menggunakan Bearer token dari API key BotMultiSell:
@@ -36,16 +10,19 @@ Semua endpoint selain health menggunakan Bearer token dari API key BotMultiSell:
 Authorization: Bearer API_KEY_BOTMULTISELL
 ```
 
-## Base URL
+## Base URL Publik
 
 ```text
-http://IP-PUBLIC-VPS:4345
+https://api.rajaserver.web.id
 ```
 
-Jika menggunakan domain:
+Semua endpoint HC/Dark:
 
 ```text
-https://api.domain.com
+https://api.rajaserver.web.id/api/v1/hcdark/health
+https://api.rajaserver.web.id/api/v1/hcdark/templates
+https://api.rajaserver.web.id/api/v1/hcdark/generate
+https://api.rajaserver.web.id/api/v1/hcdark/files/{filename}
 ```
 
 ## Endpoint
@@ -221,16 +198,16 @@ Authorization: Bearer API_KEY
 Contoh:
 
 ```bash
-curl -L "http://IP-PUBLIC-VPS:4345/api/v1/hcdark/files/trial123.hc" \
-  -H "Authorization: Bearer API_KEY" \
+curl -L "https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc" \
+  -H "Authorization: Bearer rsl_API_KEY_DARI_BOTMULTISELL" \
   -o trial123.hc
 ```
 
 ## Contoh lengkap cURL
 
 ```bash
-curl -X POST "http://IP-PUBLIC-VPS:4345/api/v1/hcdark/generate" \
-  -H "Authorization: Bearer API_KEY" \
+curl -X POST "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY_DARI_BOTMULTISELL" \\
   -H "Content-Type: application/json" \
   -d '{
     "username": "trial123",
