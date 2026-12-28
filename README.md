@@ -460,6 +460,24 @@ Browser biasa tidak dapat mengakses URL download jika tidak mengirim header `Aut
 | `v2raySni` | Tidak | Alternatif SNI V2Ray |
 | `bug` | Tidak | Parameter bug tambahan |
 | `wildcard` | Tidak | Parameter wildcard |
+| `customNote` | Tidak | Note konfigurasi untuk SlowDNS; jika tidak dikirim, note kosong |
+| `note` | Tidak | Alias dari `customNote` |
+
+Untuk SlowDNS, note dapat dikirim langsung dari request tanpa bergantung pada `database/notehc.json`:
+
+```json
+{
+  "mode": "slowdns",
+  "username": "trial123",
+  "password": "password123",
+  "host": "sg.example.com",
+  "nsDomain": "ns.example.com",
+  "pubKey": "PUBLIC_KEY",
+  "customNote": "Akun trial - berlaku 1 hari"
+}
+```
+
+Jika `customNote` dan `note` tidak dikirim, note otomatis kosong. File `database/notehc.json` tidak digunakan lagi sebagai fallback.
 
 ---
 
@@ -496,5 +514,7 @@ Kode error umum:
 4. API mengembalikan `fileName` dan `downloadUrl`.
 5. Client mengunduh file memakai header Bearer API key.
 6. File dikirimkan ke user melalui WhatsApp, Telegram, website, atau aplikasi lain.
+
+Data server SlowDNS (`servers.json`) juga diambil otomatis dari repository GitHub API-HCDARK saat request diproses. Tidak perlu menyimpan daftar server secara manual di client.
 
 API key yang digunakan adalah API key reseller BotMultiSell dan harus dikirim pada setiap request yang membutuhkan autentikasi.
