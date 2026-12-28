@@ -118,6 +118,8 @@ curl -s "https://api.rajaserver.web.id/api/v1/hcdark/templates" \
 
 ### Daftar template V2Ray
 
+Template V2Ray digunakan untuk URI `vmess://`, `vless://`, dan `trojan://`.
+
 ```http
 GET /api/v1/hcdark/templates?kind=v2ray
 ```
@@ -126,6 +128,8 @@ GET /api/v1/hcdark/templates?kind=v2ray
 curl -s "https://api.rajaserver.web.id/api/v1/hcdark/templates?kind=v2ray" \
   -H "Authorization: Bearer rsl_API_KEY"
 ```
+
+Ambil nilai `key` dari response tersebut, lalu gunakan sebagai `type` pada generate.
 
 ---
 
@@ -210,7 +214,63 @@ vless://...
 trojan://...
 ```
 
-## 3.4 Generate VMess ke HC
+## 3.4 Generate VMess dengan Template V2Ray
+
+Ambil `key` dari endpoint:
+
+```bash
+curl -s "https://api.rajaserver.web.id/api/v1/hcdark/templates?kind=v2ray" \
+  -H "Authorization: Bearer rsl_API_KEY"
+```
+
+Misalnya key template yang dipilih adalah `vmess_ws`.
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "vmess://BASE64_CONFIG",
+    "type": "edu",
+    "mode": "hc",
+    "filename": "trial-vmess.hc"
+  }'
+```
+
+## 3.5 Generate VLESS dengan Template V2Ray
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "vless://UUID@server.com:443?type=ws&path=%2F#Trial",
+    "type": "edu",
+    "mode": "hc",
+    "filename": "trial-vless.hc"
+  }'
+```
+
+## 3.6 Generate Trojan dengan Template V2Ray
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "trojan://PASSWORD@server.com:443?type=ws&path=%2F#Trial",
+    "type": "edu",
+    "mode": "hc",
+    "filename": "trial-trojan.hc"
+  }'
+```
+
+> `vmess_ws`, `vless_ws`, dan `trojan_ws` hanya contoh. Gunakan `key` yang benar-benar muncul dari response `kind=v2ray`.
+
+## 3.7 Generate VMess ke HC
 
 Gunakan URI VMess lengkap dalam format:
 
