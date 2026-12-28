@@ -1,14 +1,6 @@
-# HC/Dark API Gateway
+# HC/Dark API
 
-Dokumentasi endpoint HC/Dark yang disediakan oleh BotMultiSell.
-
-## Authentication
-
-Semua endpoint selain health menggunakan Bearer token dari API key BotMultiSell:
-
-```http
-Authorization: Bearer API_KEY_BOTMULTISELL
-```
+Dokumentasi lengkap API HC/Dark yang sudah terintegrasi langsung ke API BotMultiSell.
 
 ## Base URL Publik
 
@@ -16,26 +8,63 @@ Authorization: Bearer API_KEY_BOTMULTISELL
 https://api.rajaserver.web.id
 ```
 
-Semua endpoint HC/Dark:
+Client tidak perlu mengetahui port internal dan tidak perlu menjalankan Bot HC terpisah.
+
+## Arsitektur
 
 ```text
-https://api.rajaserver.web.id/api/v1/hcdark/health
-https://api.rajaserver.web.id/api/v1/hcdark/templates
-https://api.rajaserver.web.id/api/v1/hcdark/generate
-https://api.rajaserver.web.id/api/v1/hcdark/files/{filename}
+Client
+  ↓
+Cloudflare Tunnel
+  ↓
+BotMultiSell API
+  ↓
+Generator HC/Dark terintegrasi
 ```
 
-## Endpoint
+Semua endpoint HC/Dark tersedia melalui prefix:
 
-### Health check
+```text
+/api/v1/hcdark
+```
+
+## Authentication
+
+API key menggunakan API key reseller dari BotMultiSell.
+
+Header wajib untuk semua endpoint selain health:
+
+```http
+Authorization: Bearer rsl_API_KEY
+```
+
+API key dibuat dan dikelola oleh BotMultiSell. Jangan membuat API key baru di Bot HC.
+
+---
+
+# Endpoint
+
+## 1. Health Check
 
 ```http
 GET /api/v1/hcdark/health
 ```
 
+URL lengkap:
+
+```text
+https://api.rajaserver.web.id/api/v1/hcdark/health
+```
+
 Tidak membutuhkan API key.
 
-Response:
+### Contoh cURL
+
+```bash
+curl -i "https://api.rajaserver.web.id/api/v1/hcdark/health"
+```
+
+### Response
 
 ```json
 {
@@ -45,44 +74,62 @@ Response:
 }
 ```
 
-### Daftar template
+---
+
+## 2. Daftar Template SSH/HC
 
 ```http
 GET /api/v1/hcdark/templates
 ```
 
-Header:
+### cURL
 
-```http
-Authorization: Bearer API_KEY
+```bash
+curl -s "https://api.rajaserver.web.id/api/v1/hcdark/templates" \
+  -H "Authorization: Bearer rsl_API_KEY"
 ```
 
-Untuk template V2Ray:
-
-```http
-GET /api/v1/hcdark/templates?kind=v2ray
-```
-
-Response:
+### Response
 
 ```json
 {
   "success": true,
   "data": [
     {
-      "key": "template_key",
-      "title": "Nama Template",
-      "payload": "...",
-      "proxy": "...",
-      "sni": "..."
+      "key": "ilped",
+      "title": "TSEL ILPED",
+      "payload": "GET / HTTP/1.1...",
+      "proxy": "api.quipper.com:443",
+      "sni": "[host]"
     }
   ]
 }
 ```
 
-Gunakan nilai `key` sebagai `type` saat generate.
+Gunakan nilai `key` sebagai nilai field `type` pada endpoint generate. Jangan menggunakan `title`.
 
-### Generate konfigurasi
+### Menampilkan key dan title saja
+
+```bash
+curl -s "https://api.rajaserver.web.id/api/v1/hcdark/templates" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  | jq -r '.data[] | "\(.key) - \(.title)"'
+```
+
+### Daftar template V2Ray
+
+```http
+GET /api/v1/hcdark/templates?kind=v2ray
+```
+
+```bash
+curl -s "https://api.rajaserver.web.id/api/v1/hcdark/templates?kind=v2ray" \
+  -H "Authorization: Bearer rsl_API_KEY"
+```
+
+---
+
+# 3. Generate Konfigurasi
 
 ```http
 POST /api/v1/hcdark/generate
@@ -91,55 +138,68 @@ POST /api/v1/hcdark/generate
 Header:
 
 ```http
-Authorization: Bearer API_KEY
+Authorization: Bearer rsl_API_KEY
 Content-Type: application/json
 ```
 
 Mode yang tersedia:
 
-```text
-slowdns -> file .hc
-hc      -> file .hc
-dark    -> file .dark
+| Mode | File output | Input |
+|---|---|---|
+| `hc` | `.hc` | SSH atau URI |
+| `dark` | `.dark` | SSH atau URI |
+| `slowdns` | `.hc` | SSH atau URI SlowDNS |
+
+---
+
+## 3.1 Generate HC dari SSH
+
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "trial123",
+    "password": "password123",
+    "host": "sg.example.com",
+    "port": 443,
+    "mode": "hc",
+    "type": "ilped",
+    "filename": "trial123.hc"
+  }'
 ```
 
-#### Generate HC dari SSH
+## 3.2 Generate Dark dari SSH
 
-```json
-{
-  "username": "trial123",
-  "password": "password123",
-  "host": "sg.example.com",
-  "port": 443,
-  "mode": "hc",
-  "type": "KEY_TEMPLATE",
-  "filename": "trial123.hc",
-  "duration": "1h"
-}
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "trial123",
+    "password": "password123",
+    "host": "sg.example.com",
+    "port": 443,
+    "mode": "dark",
+    "type": "ilped",
+    "filename": "trial123.dark"
+  }'
 ```
 
-#### Generate Dark dari SSH
+## 3.3 Generate dari URI VLESS
 
-```json
-{
-  "username": "trial123",
-  "password": "password123",
-  "host": "sg.example.com",
-  "port": 443,
-  "mode": "dark",
-  "type": "KEY_TEMPLATE",
-  "filename": "trial123.dark"
-}
-```
-
-#### Generate dari URI VLESS/VMess/Trojan
-
-```json
-{
-  "uri": "vless://UUID@server.com:443?type=ws&path=%2F#Trial",
-  "mode": "hc",
-  "filename": "trial-vless.hc"
-}
+```bash
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uri": "vless://UUID@server.com:443?type=ws&path=%2F#Trial",
+    "mode": "hc",
+    "filename": "trial-vless.hc"
+  }'
 ```
 
 URI yang didukung:
@@ -150,64 +210,22 @@ vless://...
 trojan://...
 ```
 
-#### Custom payload, proxy, dan SNI
+## 3.4 Generate Dark dari URI
 
 ```json
 {
-  "username": "trial123",
-  "password": "password123",
-  "host": "sg.example.com",
-  "port": 443,
-  "mode": "hc",
-  "type": "custom",
-  "payload": "GET / HTTP/1.1[crlf]Host: bug.example.com[crlf][crlf]",
-  "proxy": "bug.example.com:80",
-  "sni": "bug.example.com",
-  "filename": "trial-custom.hc"
+  "uri": "vless://UUID@server.com:443?type=ws&path=%2F#Trial",
+  "mode": "dark",
+  "filename": "trial-vless.dark"
 }
 ```
 
-Response sukses:
-
-```json
-{
-  "success": true,
-  "data": {
-    "success": true,
-    "fileName": "trial123.hc",
-    "downloadUrl": "http://127.0.0.1:9889/api/v1/files/trial123.hc",
-    "expiresIn": 3600000
-  }
-}
-```
-
-> Jika `downloadUrl` masih menunjuk ke `127.0.0.1:9889`, gunakan endpoint download gateway berikut melalui IP/domain BotMultiSell.
-
-### Download file
-
-```http
-GET /api/v1/hcdark/files/{filename}
-```
-
-Header:
-
-```http
-Authorization: Bearer API_KEY
-```
-
-Contoh:
+## 3.5 Custom Payload, Proxy, dan SNI
 
 ```bash
-curl -L "https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc" \
-  -H "Authorization: Bearer rsl_API_KEY_DARI_BOTMULTISELL" \
-  -o trial123.hc
-```
-
-## Contoh lengkap cURL
-
-```bash
-curl -X POST "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
-  -H "Authorization: Bearer rsl_API_KEY_DARI_BOTMULTISELL" \\
+curl -i -X POST \
+  "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
+  -H "Authorization: Bearer rsl_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "username": "trial123",
@@ -215,24 +233,168 @@ curl -X POST "https://api.rajaserver.web.id/api/v1/hcdark/generate" \
     "host": "sg.example.com",
     "port": 443,
     "mode": "hc",
-    "type": "KEY_TEMPLATE",
-    "filename": "trial123.hc"
+    "type": "custom",
+    "payload": "GET / HTTP/1.1[crlf]Host: bug.example.com[crlf][crlf]",
+    "proxy": "bug.example.com:80",
+    "sni": "bug.example.com",
+    "filename": "trial-custom.hc"
   }'
 ```
 
-## Error response
+## 3.6 Generate SlowDNS dari SSH
+
+```json
+{
+  "username": "trial123",
+  "password": "password123",
+  "host": "sg.example.com",
+  "port": 443,
+  "mode": "slowdns",
+  "nsDomain": "ns.example.com",
+  "pubKey": "PUBLIC_KEY",
+  "filename": "trial-slowdns.hc"
+}
+```
+
+Jika host sudah terdaftar pada database server, `nsDomain` dan `pubKey` dapat menggunakan data server tersebut. Jika belum, keduanya wajib dikirim.
+
+---
+
+# 4. Response Generate
+
+Response berhasil:
+
+```json
+{
+  "success": true,
+  "data": {
+    "success": true,
+    "fileName": "trial123.hc",
+    "downloadUrl": "/api/v1/hcdark/files/trial123.hc",
+    "expiresIn": 3600000
+  }
+}
+```
+
+URL download lengkap:
+
+```text
+https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc
+```
+
+`expiresIn` menggunakan milidetik. Nilai `3600000` berarti file disimpan selama 1 jam.
+
+---
+
+# 5. Download File
+
+```http
+GET /api/v1/hcdark/files/{filename}
+```
+
+Contoh URL:
+
+```text
+https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc
+```
+
+Endpoint download membutuhkan API key.
+
+### Linux/macOS
+
+```bash
+curl -L \
+  "https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc" \
+  -H "Authorization: Bearer rsl_API_KEY" \
+  -o trial123.hc
+```
+
+### PowerShell
+
+```powershell
+Invoke-WebRequest `
+  -Uri "https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc" `
+  -Headers @{ Authorization = "Bearer rsl_API_KEY" } `
+  -OutFile ".\trial123.hc"
+```
+
+### JavaScript/Node.js
+
+```js
+const fileUrl = 'https://api.rajaserver.web.id/api/v1/hcdark/files/trial123.hc';
+
+const response = await fetch(fileUrl, {
+  headers: {
+    Authorization: `Bearer ${apiKey}`
+  }
+});
+
+if (!response.ok) {
+  throw new Error(`Download gagal: HTTP ${response.status}`);
+}
+
+const buffer = Buffer.from(await response.arrayBuffer());
+```
+
+Browser biasa tidak dapat mengakses URL download jika tidak mengirim header `Authorization`. Untuk website, gunakan backend proxy atau signed download URL.
+
+---
+
+# 6. Field Request
+
+| Field | Wajib | Keterangan |
+|---|---:|---|
+| `username` | Kondisional | Username SSH |
+| `password` | Kondisional | Password SSH |
+| `host` | Kondisional | Host SSH |
+| `port` | Tidak | Port SSH, default `443` |
+| `uri` | Kondisional | URI VMess, VLESS, atau Trojan |
+| `mode` | Ya | `hc`, `dark`, atau `slowdns` |
+| `type` | HC/Dark | Key dari endpoint templates |
+| `filename` | Tidak | Nama file hasil |
+| `nsDomain` | SlowDNS | Domain nameserver |
+| `pubKey` | SlowDNS | Public key SlowDNS |
+| `payload` | Tidak | Custom payload |
+| `proxy` | Tidak | Custom proxy |
+| `sni` | Tidak | Custom SNI |
+| `v2raySni` | Tidak | Alternatif SNI V2Ray |
+| `bug` | Tidak | Parameter bug tambahan |
+| `wildcard` | Tidak | Parameter wildcard |
+
+---
+
+# 7. Error Response
 
 ```json
 {
   "success": false,
-  "code": "HC_UPSTREAM_ERROR",
-  "message": "Gagal membuat konfigurasi HC"
+  "code": "HC_GENERATE_ERROR",
+  "message": "Pesan error"
 }
 ```
 
-Kode umum:
+Kode error umum:
 
-- `401` - API key tidak valid
-- `403` - akun tidak memiliki akses
-- `429` - rate limit terlampaui
-- `502` - Bot HC internal tidak dapat diakses
+| HTTP | Code | Keterangan |
+|---:|---|---|
+| `400` | `INVALID_REQUEST` | Field request tidak lengkap |
+| `400` | `INVALID_MODE` | Mode bukan `hc`, `dark`, atau `slowdns` |
+| `400` | `SLOWDNS_PARAMS_REQUIRED` | `nsDomain` atau `pubKey` belum ada |
+| `401` | `INVALID_API_KEY` | API key tidak valid |
+| `403` | - | Akun reseller tidak aktif |
+| `404` | `FILE_NOT_FOUND` | File sudah expired atau tidak ada |
+| `429` | `RATE_LIMIT_EXCEEDED` | Terlalu banyak request |
+| `500` | `HC_GENERATE_ERROR` | Gagal membuat konfigurasi |
+
+---
+
+# 8. Contoh Alur Integrasi
+
+1. Client mengambil template dari `/api/v1/hcdark/templates`.
+2. Client memilih `key`, misalnya `ilped`.
+3. Client mengirim request ke `/api/v1/hcdark/generate`.
+4. API mengembalikan `fileName` dan `downloadUrl`.
+5. Client mengunduh file memakai header Bearer API key.
+6. File dikirimkan ke user melalui WhatsApp, Telegram, website, atau aplikasi lain.
+
+API key yang digunakan adalah API key reseller BotMultiSell dan harus dikirim pada setiap request yang membutuhkan autentikasi.
